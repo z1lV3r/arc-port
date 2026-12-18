@@ -33,3 +33,7 @@ test-results/
 
 # WXT
 **/.env.submit
+
+# Agent Knowledge
+code/extensions/workspaces/knowledge
+code/extensions/workspaces/AGENTS.md

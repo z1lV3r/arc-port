@@ -7,6 +7,7 @@ import { ActivateWorkspaceUseCases } from "../use-cases/activate-workspace-use-c
 import { LoadWorkspaceWindowUseCases } from "../use-cases/load-workspace-use-cases.ts";
 import { LoadWorkspaceTabUseCases } from "../use-cases/load-workspace-tab-use-cases.ts";
 import { LoadWorkspaceTabGroupUseCases } from "../use-cases/load-workspace-tab-group-use-cases.ts";
+import { DeleteWorkspaceTabUseCases } from "../use-cases/delete-workspace-tab-use-cases.ts";
 import { BrowserDependencyProvider } from "./infrastructure/browser-dependency-provider.ts";
 import { DataDependencyProvider } from "./infrastructure/data-dependency-provider.ts";
 
@@ -144,5 +145,20 @@ export class UseCasesDependencyProvider {
     );
 
     return this.loadWorkspaceTabGroupUseCases;
+  }
+
+  private static deleteWorkspaceTabUseCases: DeleteWorkspaceTabUseCases;
+  static getDeleteWorkspaceTabUseCases(): DeleteWorkspaceTabUseCases {
+    if (this.deleteWorkspaceTabUseCases) {
+      return this.deleteWorkspaceTabUseCases;
+    }
+
+    this.deleteWorkspaceTabUseCases = new DeleteWorkspaceTabUseCases(
+      DataDependencyProvider.getWorkspaceTabRepository(),
+      DataDependencyProvider.getWorkspaceTabSessionRepository(),
+      DataDependencyProvider.getWorkspaceRepository(),
+    );
+
+    return this.deleteWorkspaceTabUseCases;
   }
 }

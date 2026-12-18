@@ -14,7 +14,7 @@ function Page() {
     const loadWorkspace = async () => {
       const workspace = await getWorkspaceUseCases.getWorkspace(workspaceId);
       setWorkspaceName(workspace.name);
-      setIcon(workspace.iconUrl);
+      setIcon(workspace.icon_url);
       setTitle(workspace.name);
     };
 

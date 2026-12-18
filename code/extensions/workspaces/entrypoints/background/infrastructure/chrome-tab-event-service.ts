@@ -13,8 +13,32 @@ export default class ChromeTabEventService implements BrowserTabEventService {
   }
 
   async registerOnCloseTabEventListeners(listenersStore: ListenersStore) {
-    chrome.tabs.onRemoved.addListener(async (tabId) => {
-      for (const [_, tabEventListener] of listenersStore.getAllListeners()) {
+    const onCloseTabEventListeners: TabEventListener[] = [];
+    const onCloseTabByWindowClosingEventListeners: TabEventListener[] = [];
+    const onCloseTabNotByWindowClosingEventListeners: TabEventListener[] = [];
+
+    for (const [name, tabEventListener] of listenersStore.getAllListeners()) {
+      if (name.startsWith("on-tab-removed-by-window-closing")) {
+        onCloseTabByWindowClosingEventListeners.push(tabEventListener);
+      } else if (name.startsWith("on-tab-removed-not-by-window-closing")) {
+        onCloseTabNotByWindowClosingEventListeners.push(tabEventListener);
+      } else {
+        onCloseTabEventListeners.push(tabEventListener);
+      }
+    }
+
+    chrome.tabs.onRemoved.addListener(async (tabId, removeInfo) => {
+      if(removeInfo.isWindowClosing) {
+        for (const tabEventListener of onCloseTabByWindowClosingEventListeners) {
+          await tabEventListener.command(tabId.toString());
+        }
+      }
+      if(!removeInfo.isWindowClosing) {
+        for(const tabEventListener of onCloseTabNotByWindowClosingEventListeners) {
+          await tabEventListener.command(tabId.toString());
+        } 
+      }
+      for (const tabEventListener of onCloseTabEventListeners) {
         await tabEventListener.command(tabId.toString());
       }
     });

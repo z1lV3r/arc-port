@@ -1,4 +1,5 @@
 import { OnTabRemovedUnloadWorkspaceTab } from "@/app/presentation/browser-events/tab-event-listeners/on-tab-removed-unload-workspace-tab";
+import { OnTabRemovedNotByWindowClosingDeleteFromWorkspace } from "@/app/presentation/browser-events/tab-event-listeners/on-tab-removed-not-by-window-closing-delete-from-workspace";
 import type { TabEventListener } from "@repo/shared/domain/models/tab-event-listener";
 import { UseCasesDependencyProvider } from "../use-cases-dependency-provider";
 
@@ -22,7 +23,8 @@ export class TabEventListenersDependencyProvider {
     }
 
     this.onCloseTabEventListeners = [
-      new OnTabRemovedUnloadWorkspaceTab(UseCasesDependencyProvider.getLoadWorkspaceTabUseCases())
+      new OnTabRemovedUnloadWorkspaceTab(UseCasesDependencyProvider.getLoadWorkspaceTabUseCases()),
+      new OnTabRemovedNotByWindowClosingDeleteFromWorkspace(UseCasesDependencyProvider.getDeleteWorkspaceTabUseCases()),
     ];
 
     return this.onCloseTabEventListeners;
