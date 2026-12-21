@@ -8,6 +8,7 @@ import { LoadWorkspaceWindowUseCases } from "../use-cases/load-workspace-use-cas
 import { LoadWorkspaceTabUseCases } from "../use-cases/load-workspace-tab-use-cases.ts";
 import { LoadWorkspaceTabGroupUseCases } from "../use-cases/load-workspace-tab-group-use-cases.ts";
 import { DeleteWorkspaceTabUseCases } from "../use-cases/delete-workspace-tab-use-cases.ts";
+import { DeleteWorkspaceTabGroupUseCases } from "../use-cases/delete-workspace-tab-group-use-cases.ts";
 import { BrowserDependencyProvider } from "./infrastructure/browser-dependency-provider.ts";
 import { DataDependencyProvider } from "./infrastructure/data-dependency-provider.ts";
 
@@ -160,5 +161,25 @@ export class UseCasesDependencyProvider {
     );
 
     return this.deleteWorkspaceTabUseCases;
+  }
+
+  private static deleteWorkspaceTabGroupUseCases: DeleteWorkspaceTabGroupUseCases;
+  static getDeleteWorkspaceTabGroupUseCases(): DeleteWorkspaceTabGroupUseCases {
+    if (this.deleteWorkspaceTabGroupUseCases) {
+      return this.deleteWorkspaceTabGroupUseCases;
+    }
+
+    this.deleteWorkspaceTabGroupUseCases = new DeleteWorkspaceTabGroupUseCases(
+      DataDependencyProvider.getWorkspaceTabGroupRepository(),
+      DataDependencyProvider.getWorkspaceTabGroupSessionRepository(),
+      DataDependencyProvider.getWorkspaceTabRepository(),
+      DataDependencyProvider.getWorkspaceTabSessionRepository(),
+      DataDependencyProvider.getWorkspaceRepository(),
+      DataDependencyProvider.getWorkspaceWindowRepository(),
+      BrowserDependencyProvider.getBrowserTabsService(),
+      UseCasesDependencyProvider.getLoadWorkspaceTabGroupUseCases(),
+    );
+
+    return this.deleteWorkspaceTabGroupUseCases;
   }
 }

@@ -1,7 +1,9 @@
 import type { BrowserExtensionService } from "@repo/shared/domain/interfaces/browser-extension-service";
+import type { BrowserWindowClosingTracker } from "@repo/shared/domain/interfaces/browser-window-closing-tracker";
 import type { SettingsRepository } from "@repo/shared/domain/interfaces/settings-repository";
 import { ChromeExtensionService } from "@repo/shared/infrastructure/chrome-extension-service";
 import { ChromeStorageSettingsRepository } from "@repo/shared/infrastructure/chrome-storage-settings-repository";
+import { ChromeWindowClosingTracker } from "@repo/shared/infrastructure/chrome-window-closing-tracker";
 
 import type { BrowserContextMenuService } from "./domain/interfaces/browser-context-menu-service";
 import type { BrowserMessageEventService } from "./domain/interfaces/browser-message-event-service";
@@ -31,6 +33,15 @@ export class DependencyProvider {
   private constructor() {}
 
   //Infrastructure - Browser
+  private static browserWindowClosingTracker: BrowserWindowClosingTracker;
+  static getBrowserWindowClosingTracker(): BrowserWindowClosingTracker {
+    if (this.browserWindowClosingTracker) {
+      return this.browserWindowClosingTracker;
+    }
+    this.browserWindowClosingTracker = new ChromeWindowClosingTracker();
+    return this.browserWindowClosingTracker;
+  }
+
   private static browserTabEventService: BrowserTabEventService;
   static getBrowserTabEventService(): BrowserTabEventService {
     if (this.browserTabEventService) {
@@ -45,7 +56,9 @@ export class DependencyProvider {
     if (this.browserTabGroupsEventService) {
       return this.browserTabGroupsEventService;
     }
-    this.browserTabGroupsEventService = new ChromeTabGroupsEventService();
+    this.browserTabGroupsEventService = new ChromeTabGroupsEventService(
+      DependencyProvider.getBrowserWindowClosingTracker(),
+    );
     return this.browserTabGroupsEventService;
   }
 

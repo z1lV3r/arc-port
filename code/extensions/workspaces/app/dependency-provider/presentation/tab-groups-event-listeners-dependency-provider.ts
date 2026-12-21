@@ -1,3 +1,4 @@
+import { OnTabGroupRemovedNotByWindowClosingDeleteFromWorkspace } from "@/app/presentation/browser-events/tab-group-event-listeners/on-tab-group-removed-not-by-window-closing-delete-from-workspace";
 import { OnTabGroupRemovedUnloadWorkspaceTabGroup } from "@/app/presentation/browser-events/tab-group-event-listeners/on-tab-group-removed-unload-workspace-tab-group";
 import type { TabGroupEventListener } from "@repo/shared/domain/models/tab-group-event-listener";
 import { UseCasesDependencyProvider } from "../use-cases-dependency-provider";
@@ -44,7 +45,11 @@ export class TabGroupsEventListenersDependencyProvider {
 
     this.onTabGroupRemovedEventListeners = [
       new OnTabGroupRemovedUnloadWorkspaceTabGroup(
-        UseCasesDependencyProvider.getLoadWorkspaceTabGroupUseCases())
+        UseCasesDependencyProvider.getLoadWorkspaceTabGroupUseCases(),
+      ),
+      new OnTabGroupRemovedNotByWindowClosingDeleteFromWorkspace(
+        UseCasesDependencyProvider.getDeleteWorkspaceTabGroupUseCases(),
+      ),
     ];
 
     return this.onTabGroupRemovedEventListeners;

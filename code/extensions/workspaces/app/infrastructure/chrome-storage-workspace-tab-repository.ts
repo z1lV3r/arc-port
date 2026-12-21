@@ -29,7 +29,7 @@ export class ChromeStorageWorkspaceTabRepository implements WorkspaceTabReposito
             .map(key => {
                 const id = key.slice(0, -this.postfix.length);
                 const data = result[key];
-                return new WorkspaceTab(id, data.checkpointUrl);
+                return new WorkspaceTab(id, data.checkpointUrl, data.type as WorkspaceTabType, data.iconUrl, data.tabGroupId);
             });
     }
 
